@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register</title>
+  <style>
+    body{
+      margin:0;
+      padding:0;
+      font-family:Inter, sans-serif;
+      
+      /* === LATAR BARU (SESUAI INDEX) === */
+      background: linear-gradient(135deg, #4bb8ff, #2d6bff, #3b2dff);
+      background-size: cover;
+      background-attachment: fixed;
+      color:#e6eef6;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .card{
+      background:rgba(0,0,0,0.55);
+      padding:28px;
+      border-radius:14px;
+      width:330px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.45);
+      backdrop-filter:blur(8px);
+    }
+
+    h2{text-align:center;margin:0 0 18px 0}
+    label{display:block;margin-bottom:6px;font-size:14px;color:#d8e1eb}
+
+    input{
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #30363d;
+      background:#0d1117;
+      color:#fff;
+      margin-bottom:14px;
+    }
+
+    button{
+      width:100%;
+      padding:10px;
+      background:#3b82f6;
+      border:none;
+      border-radius:8px;
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    button:hover{opacity:.9}
+
+    .note{
+      text-align:center;
+      margin-top:12px;
+      font-size:14px;
+      color:#d0d7df;
+    }
+
+    .note a{
+      color:#3b82f6;
+      text-decoration:none;
+      font-weight:600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>Daftar Akun</h2>
+    <form>
+      <label for="newuser">Username</label>
+      <input type="text" id="newuser" placeholder="Buat username" required />
+
+      <label for="newpass">Password</label>
+      <input type="password" id="newpass" placeholder="Buat password" required />
+
+      <button type="submit">Daftar</button>
+    </form>
+
+    <p class="note">Sudah punya akun? <a href="login.html">Login</a></p>
+  </div>
+
+  <script>
+    const form = document.querySelector('form');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const u = document.getElementById('newuser').value.trim();
+      const p = document.getElementById('newpass').value.trim();
+
+      if(u.length < 3){ alert('Username minimal 3 karakter'); return; }
+      if(p.length < 4){ alert('Password minimal 4 karakter'); return; }
+
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+
+      const exist = users.find(x => x.username === u);
+      if(exist){
+        alert('Username sudah dipakai!');
+        return;
+      }
+
+      users.push({ username: u, password: p });
+      localStorage.setItem('users', JSON.stringify(users));
+
+      alert('Akun berhasil dibuat!');
+      window.location.href = 'login.html';
+    });
+  </script>
+
+</body>
+</html>
